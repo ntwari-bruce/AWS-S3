@@ -1,20 +1,12 @@
-#!/usr/bin/env node
-import * as cdk from 'aws-cdk-lib/core';
-import { Awss3Stack } from '../lib/awss3-stack';
+import 'source-map-support/register';
+import * as cdk from 'aws-cdk-lib';
+
+// CHANGE THIS LINE: point to your new filename '../lib/awss3-stack'
+import { MyS3WebsiteStack } from '../lib/awss3-stack';
 
 const app = new cdk.App();
-new Awss3Stack(app, 'Awss3Stack', {
-  /* If you don't specify 'env', this stack will be environment-agnostic.
-   * Account/Region-dependent features and context lookups will not work,
-   * but a single synthesized template can be deployed anywhere. */
-
-  /* Uncomment the next line to specialize this stack for the AWS Account
-   * and Region that are implied by the current CLI configuration. */
-  // env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_DEFAULT_REGION },
-
-  /* Uncomment the next line if you know exactly what Account and Region you
-   * want to deploy the stack to. */
-  // env: { account: '123456789012', region: 'us-east-1' },
-
-  /* For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html */
+new MyS3WebsiteStack(app, 'MyS3WebsiteStack', {
+    /* If you don't know what to put here, you can usually leave it empty
+       or uncomment the env lines below if you want to target a specific region */
+    // env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_DEFAULT_REGION },
 });
